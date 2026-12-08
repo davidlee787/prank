@@ -332,8 +332,7 @@
         <span class="video-stamp">ARENAVIDEY • VIDEO</span>
         <div class="video-empty">
           <button class="play-button" id="previewPlay" type="button" aria-label="Putar pratinjau kosong">▶</button>
-          <strong>VIDEO PRANK</strong>
-          <span id="previewStatus">Belum ada video yang ditambahkan</span>
+
         </div>
         <div class="player-controls" aria-hidden="true">
           <span id="playerTime">00:00</span>
@@ -349,12 +348,10 @@
   </main>
   <script>
     const previewPlay = document.getElementById('previewPlay');
-    const previewStatus = document.getElementById('previewStatus');
     const downloadButton = document.getElementById('downloadButton');
     const downloadStatus = document.getElementById('downloadStatus');
 
     previewPlay.addEventListener('click', () => {
-      previewStatus.textContent = 'Pratinjau kosong — video belum tersedia';
       previewPlay.textContent = 'Ⅱ';
       window.setTimeout(() => { previewPlay.textContent = '▶'; }, 900);
     });
