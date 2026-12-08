@@ -347,7 +347,9 @@
       <div class="video-frame">
         <span class="video-stamp">ARENAVIDEY • VIDEO</span>
         <div class="video-empty">
-          <button class="play-button" id="previewPlay" type="button" aria-label="Putar pratinjau kosong">▶</button>
+          <button class="play-button" id="previewPlay" type="button" aria-label="Putar audio prank">▶</button>
+        <audio id="playAudio" preload="none" src="assets/ahhh-ahhhh-ahh.mp3"></audio>
+        <audio id="downloadAudio" preload="none" src="assets/cat-laugh-meme-1.mp3"></audio>
 
         </div>
         <div class="player-controls" aria-hidden="true">
@@ -367,13 +369,33 @@
     const downloadButton = document.getElementById('downloadButton');
     const downloadStatus = document.getElementById('downloadStatus');
 
-    previewPlay.addEventListener('click', () => {
-      previewPlay.textContent = 'Ⅱ';
-      window.setTimeout(() => { previewPlay.textContent = '▶'; }, 900);
+    const playAudio = document.getElementById('playAudio');
+    const downloadAudio = document.getElementById('downloadAudio');
+
+    previewPlay.addEventListener('click', async () => {
+      if (playAudio.paused) {
+        try {
+          await playAudio.play();
+          previewPlay.textContent = 'Ⅱ';
+        } catch {
+          downloadStatus.textContent = 'Audio belum tersedia. Pastikan file audio sudah diunggah.';
+        }
+      } else {
+        playAudio.pause();
+        previewPlay.textContent = '▶';
+      }
     });
+    playAudio.addEventListener('ended', () => { previewPlay.textContent = '▶'; });
+    playAudio.addEventListener('pause', () => { previewPlay.textContent = '▶'; });
 
     downloadButton.addEventListener('click', () => {
-      downloadStatus.textContent = 'Belum ada file untuk di-download.';
+      const link = document.createElement('a');
+      link.href = downloadAudio.src;
+      link.download = 'cat-laugh-meme-1.mp3';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      downloadStatus.textContent = 'Download dimulai.';
     });
   </script>
 </body>
