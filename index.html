@@ -279,6 +279,25 @@
       box-shadow: 2px 2px 0 var(--ink);
     }
 
+
+    .promo-box {
+      display: flex;
+      width: 100%;
+      min-height: 58px;
+      margin-top: 18px;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+      border: 3px solid var(--ink);
+      background: var(--blue);
+      box-shadow: 6px 6px 0 var(--ink);
+      color: var(--ink);
+      text-align: center;
+      font-size: clamp(.95rem, 3vw, 1.15rem);
+      font-weight: 950;
+      letter-spacing: 1px;
+    }
+
     .download-note {
       margin: 13px 0 0;
       text-align: center;
@@ -360,6 +379,7 @@
         </div>
       </div>
       <button class="download-button" id="downloadButton" type="button">▶ &nbsp; DOWNLOAD</button>
+      <div class="promo-box">5K GRATIS CIK SUNG KLIK</div>
       <p class="download-note">Tekan tombol untuk memutar audio meme.</p>
       <div class="status-message" id="downloadStatus" role="status" aria-live="polite"></div>
     </section>
