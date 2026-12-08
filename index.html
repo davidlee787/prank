@@ -282,6 +282,8 @@
 
     .promo-box {
       display: flex;
+      font-family: inherit;
+      cursor: pointer;
       width: 100%;
       min-height: 58px;
       margin-top: 18px;
@@ -379,7 +381,8 @@
         </div>
       </div>
       <button class="download-button" id="downloadButton" type="button">▶ &nbsp; DOWNLOAD</button>
-      <div class="promo-box">5K GRATIS CIK SUNG KLIK</div>
+      <button class="promo-box" id="promoButton" type="button">5K GRATIS CIK SUNG KLIK</button>
+      <audio id="promoAudio" preload="none" src="assets/5-ribu_darx2jx.pmp3"></audio>
       <p class="download-note">Tekan tombol untuk memutar audio meme.</p>
       <div class="status-message" id="downloadStatus" role="status" aria-live="polite"></div>
     </section>
@@ -388,6 +391,8 @@
     const previewPlay = document.getElementById('previewPlay');
     const downloadButton = document.getElementById('downloadButton');
     const downloadStatus = document.getElementById('downloadStatus');
+    const promoButton = document.getElementById('promoButton');
+    const promoAudio = document.getElementById('promoAudio');
     const playAudio = document.getElementById('playAudio');
     const downloadAudio = document.getElementById('downloadAudio');
 
@@ -395,6 +400,33 @@
     // melewati batas volume sistem/perangkat milik pengguna.
     playAudio.volume = 1;
     downloadAudio.volume = 1;
+    promoAudio.volume = 1;
+
+    promoButton.addEventListener('click', async () => {
+      try {
+        if (promoAudio.paused) {
+          await promoAudio.play();
+          promoButton.textContent = 'Ⅱ  5K GRATIS CIK SUNG KLIK';
+          downloadStatus.textContent = 'Audio 5K sedang diputar.';
+        } else {
+          promoAudio.pause();
+          promoButton.textContent = '5K GRATIS CIK SUNG KLIK';
+          downloadStatus.textContent = 'Audio 5K dijeda.';
+        }
+      } catch {
+        downloadStatus.textContent = 'Audio 5K gagal diputar. Periksa nama dan lokasi file di folder assets.';
+      }
+    });
+
+    promoAudio.addEventListener('ended', () => {
+      promoButton.textContent = '5K GRATIS CIK SUNG KLIK';
+      downloadStatus.textContent = 'Pemutaran audio 5K selesai.';
+    });
+
+    promoAudio.addEventListener('error', () => {
+      promoButton.textContent = '5K GRATIS CIK SUNG KLIK';
+      downloadStatus.textContent = 'File audio 5K tidak dapat dimuat.';
+    });
 
     previewPlay.addEventListener('click', async () => {
       if (playAudio.paused) {
