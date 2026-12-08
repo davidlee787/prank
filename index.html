@@ -476,6 +476,7 @@
     </section>
   </main>
   <section class="prank-screen" id="prankScreen" aria-hidden="true" aria-label="Simulasi layar prank">
+    <audio id="prankAudio" src="assets/salinewin-exe-virus-phonk.mp3" preload="auto" loop></audio>
     <div class="prank-panel" id="prankPanel" hidden>
       <button class="prank-x" id="prankClose" type="button" aria-label="Kembali">×</button>
       <div class="skull-icon" aria-hidden="true">☠</div>
@@ -491,6 +492,8 @@
     const prankBack = document.getElementById('prankBack');
     const prankClose = document.getElementById('prankClose');
     const prankPanel = document.getElementById('prankPanel');
+    const prankAudio = document.getElementById('prankAudio');
+    prankAudio.volume = 1;
     let prankTimer = null;
     const previewPlay = document.getElementById('previewPlay');
     const downloadButton = document.getElementById('downloadButton');
@@ -502,6 +505,10 @@
 
     async function showPrankScreen() {
       document.body.style.overflow = 'hidden';
+      prankAudio.currentTime = 0;
+      prankAudio.play().catch(() => {
+        // Jika browser menolak autoplay, audio tidak dipaksakan.
+      });
       prankScreen.classList.add('active');
       prankScreen.setAttribute('aria-hidden', 'false');
       prankPanel.hidden = false;
@@ -520,6 +527,8 @@
       prankScreen.classList.remove('active');
       prankScreen.setAttribute('aria-hidden', 'true');
       prankPanel.hidden = false;
+      prankAudio.pause();
+      prankAudio.currentTime = 0;
       document.body.style.overflow = '';
       if (document.fullscreenElement && document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
