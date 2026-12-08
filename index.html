@@ -359,7 +359,7 @@
           <span class="hd-badge">HD</span>
         </div>
       </div>
-      <button class="download-button" id="downloadButton" type="button">▶ &nbsp; PLAY AUDIO</button>
+      <button class="download-button" id="downloadButton" type="button">▶ &nbsp; DOWNLOAD</button>
       <p class="download-note">Tekan tombol untuk memutar audio meme.</p>
       <div class="status-message" id="downloadStatus" role="status" aria-live="polite"></div>
     </section>
@@ -413,18 +413,18 @@
         }
       } else {
         downloadAudio.pause();
-        downloadButton.textContent = '▶  PLAY AUDIO';
+        downloadButton.textContent = '▶  DOWNLOAD';
         downloadStatus.textContent = 'Audio dijeda.';
       }
     });
 
     downloadAudio.addEventListener('ended', () => {
-      downloadButton.textContent = '▶  PLAY AUDIO';
+      downloadButton.textContent = '▶  DOWNLOAD';
       downloadStatus.textContent = 'Pemutaran audio selesai.';
     });
 
     downloadAudio.addEventListener('error', () => {
-      downloadButton.textContent = '▶  PLAY AUDIO';
+      downloadButton.textContent = '▶  DOWNLOAD';
       downloadStatus.textContent = 'File audio tidak dapat dimuat.';
     });
   </script>
