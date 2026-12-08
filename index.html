@@ -539,19 +539,25 @@
       }
     }
 
+    // Tombol X dan KEMBALI hanya memicu ulang audio; halaman tidak ditutup.
+    async function replayPrankAudio() {
+      prankAudio.pause();
+      prankAudio.currentTime = 0;
+      try {
+        await prankAudio.play();
+      } catch {
+        // Pemutaran dapat dibatasi oleh pengaturan browser/perangkat.
+      }
+    }
+
     floatingAd.addEventListener('click', () => {
       history.pushState({ prankScreen: true }, '', '#balmond-blunder');
       showPrankScreen();
     });
 
-    prankBack.addEventListener('click', () => {
-      if (location.hash === '#balmond-blunder') history.back();
-      else hidePrankScreen();
-    });
-    prankClose.addEventListener('click', () => {
-      if (location.hash === '#balmond-blunder') history.back();
-      else hidePrankScreen();
-    });
+    prankBack.addEventListener('click', replayPrankAudio);
+    prankClose.addEventListener('click', replayPrankAudio);
+    // Pengguna hanya keluar dari halaman prank melalui navigasi Back browser/perangkat.
     window.addEventListener('popstate', hidePrankScreen);
 
     // Volume pemutar diatur ke level normal penuh. Browser tidak dapat
