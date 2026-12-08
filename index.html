@@ -114,6 +114,15 @@
       transform: rotate(-5deg);
     }
 
+    .brand-mark {
+      animation: mark-glow 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes mark-glow {
+      from { box-shadow: 3px 3px 0 var(--ink), 0 0 5px rgba(216,255,54,.35); }
+      to { box-shadow: 3px 3px 0 var(--ink), 0 0 10px 4px rgba(216,255,54,.95); }
+    }
+
     .header-note {
       margin: 0;
       padding: 9px 12px;
@@ -160,7 +169,7 @@
 
   <header>
     <a class="brand" href="/" aria-label="ARENAVIDEY beranda">
-      <span class="brand-mark">P</span>
+      <span class="brand-mark">V</span>
       <span>ARENAVIDEY</span>
     </a>
     <p class="header-note">NEW PROJECT</p>
