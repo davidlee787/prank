@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e8">
+  <title>PRANK — Coming Soon</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3f0e8;
+      --ink: #171717;
+      --acid: #d8ff36;
+      --blue: #7b8cff;
+      --line: 3px solid var(--ink);
+      --shadow: 6px 6px 0 var(--ink);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(23,23,23,.16) 1px, transparent 0);
+      background-size: 22px 22px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .shape {
+      position: absolute;
+      border: var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .shape--yellow {
+      width: 150px;
+      height: 150px;
+      top: 28%;
+      right: 9%;
+      background: var(--acid);
+      transform: rotate(13deg);
+      clip-path: polygon(12% 0, 100% 12%, 88% 100%, 0 82%);
+    }
+
+    .shape--blue {
+      width: 92px;
+      height: 92px;
+      left: 8%;
+      bottom: 13%;
+      background: var(--blue);
+      border-radius: 50%;
+      transform: rotate(-18deg);
+    }
+
+    .shape--pink {
+      width: 58px;
+      height: 58px;
+      top: 65%;
+      right: 27%;
+      background: #ff8e79;
+      transform: rotate(45deg);
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 48px, 1320px);
+      min-height: 88px;
+      margin: 28px auto 0;
+      padding: 14px 18px 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: var(--acid);
+      border: var(--line);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-weight: 950;
+      letter-spacing: -1.8px;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--ink);
+      background: var(--paper);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-size: 19px;
+      font-weight: 950;
+      transform: rotate(-5deg);
+    }
+
+    .header-note {
+      margin: 0;
+      padding: 9px 12px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-size: .7rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 520px) {
+      header {
+        width: calc(100% - 32px);
+        min-height: 74px;
+        margin-top: 18px;
+        padding: 11px 12px;
+      }
+      .brand { gap: 9px; letter-spacing: -1.2px; }
+      .brand-mark { width: 32px; height: 32px; font-size: 16px; }
+      .header-note { padding: 7px 8px; font-size: .58rem; letter-spacing: 1px; }
+      .shape--yellow { width: 105px; height: 105px; right: 7%; }
+      .shape--blue { width: 65px; height: 65px; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .shape--yellow { animation: drift 8s ease-in-out infinite alternate; }
+      .shape--blue { animation: drift 10s ease-in-out infinite alternate-reverse; }
+      @keyframes drift {
+        from { translate: 0 0; }
+        to { translate: 0 -16px; }
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="shape shape--yellow"></span>
+    <span class="shape shape--blue"></span>
+    <span class="shape shape--pink"></span>
+  </div>
+
+  <header>
+    <a class="brand" href="/" aria-label="PRANK beranda">
+      <span class="brand-mark">P</span>
+      <span>PRANK.</span>
+    </a>
+    <p class="header-note">NEW PROJECT</p>
+  </header>
+</body>
+</html>
