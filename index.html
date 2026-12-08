@@ -149,6 +149,145 @@
       white-space: nowrap;
     }
 
+
+    .video-wrap {
+      width: min(100% - 48px, 900px);
+      margin: 34px auto 70px;
+    }
+
+    .video-frame {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #111;
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink);
+      color: #fff;
+    }
+
+    .video-stamp {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 7px 10px;
+      background: var(--acid);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-size: .68rem;
+      font-weight: 950;
+      letter-spacing: 1px;
+    }
+
+    .video-empty {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .video-empty strong {
+      display: block;
+      font-size: clamp(1.1rem, 3vw, 1.8rem);
+      letter-spacing: 1px;
+    }
+
+    .video-empty span {
+      display: block;
+      margin-top: 8px;
+      color: #bdbdbd;
+      font-size: .8rem;
+    }
+
+    .play-button {
+      width: 62px;
+      height: 62px;
+      margin-bottom: 18px;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: var(--acid);
+      color: var(--ink);
+      font-size: 1.35rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .player-controls {
+      position: absolute;
+      right: 14px;
+      bottom: 13px;
+      left: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    .control-track {
+      height: 5px;
+      flex: 1;
+      overflow: hidden;
+      background: #555;
+    }
+
+    .control-track span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: var(--acid);
+    }
+
+    .download-button {
+      display: flex;
+      width: 100%;
+      min-height: 58px;
+      margin-top: 24px;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid var(--ink);
+      background: var(--acid);
+      box-shadow: 6px 6px 0 var(--ink);
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 950;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+
+    .download-button:active {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .download-note {
+      margin: 13px 0 0;
+      text-align: center;
+      color: #555;
+      font-size: .76rem;
+      font-weight: 700;
+    }
+
+    .status-message {
+      min-height: 18px;
+      margin-top: 9px;
+      text-align: center;
+      color: var(--ink);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    @media (max-width: 520px) {
+      .video-wrap { width: calc(100% - 32px); margin-top: 28px; }
+      .video-stamp { top: 9px; left: 9px; font-size: .58rem; }
+      .play-button { width: 52px; height: 52px; font-size: 1.1rem; }
+      .player-controls { right: 9px; bottom: 9px; left: 9px; }
+      .download-button { min-height: 54px; }
+    }
+
     @media (max-width: 520px) {
       header {
         width: calc(100% - 32px);
@@ -188,6 +327,41 @@
   </header>
   <main>
     <div class="content-label">ALL ASUPAN :</div>
+    <section class="video-wrap" aria-label="Pratinjau video prank">
+      <div class="video-frame">
+        <span class="video-stamp">ARENAVIDEY • VIDEO</span>
+        <div class="video-empty">
+          <button class="play-button" id="previewPlay" type="button" aria-label="Putar pratinjau kosong">▶</button>
+          <strong>VIDEO PRANK</strong>
+          <span id="previewStatus">Belum ada video yang ditambahkan</span>
+        </div>
+        <div class="player-controls" aria-hidden="true">
+          <span id="playerTime">00:00</span>
+          <div class="control-track"><span id="playerProgress"></span></div>
+          <span>00:00</span>
+          <span>HD</span>
+        </div>
+      </div>
+      <button class="download-button" id="downloadButton" type="button">↓ &nbsp; DOWNLOAD</button>
+      <p class="download-note">File video akan tersedia setelah ditambahkan.</p>
+      <div class="status-message" id="downloadStatus" role="status" aria-live="polite"></div>
+    </section>
   </main>
+  <script>
+    const previewPlay = document.getElementById('previewPlay');
+    const previewStatus = document.getElementById('previewStatus');
+    const downloadButton = document.getElementById('downloadButton');
+    const downloadStatus = document.getElementById('downloadStatus');
+
+    previewPlay.addEventListener('click', () => {
+      previewStatus.textContent = 'Pratinjau kosong — video belum tersedia';
+      previewPlay.textContent = 'Ⅱ';
+      window.setTimeout(() => { previewPlay.textContent = '▶'; }, 900);
+    });
+
+    downloadButton.addEventListener('click', () => {
+      downloadStatus.textContent = 'Belum ada file untuk di-download.';
+    });
+  </script>
 </body>
 </html>
