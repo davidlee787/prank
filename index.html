@@ -240,6 +240,22 @@
       background: var(--acid);
     }
 
+
+    .hd-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 7px;
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 4px;
+      background: var(--acid);
+      color: var(--ink);
+      font-size: .66rem;
+      font-weight: 950;
+      letter-spacing: 1px;
+      box-shadow: 2px 2px 0 rgba(0,0,0,.7);
+    }
+
     .download-button {
       display: flex;
       width: 100%;
@@ -335,10 +351,10 @@
 
         </div>
         <div class="player-controls" aria-hidden="true">
-          <span id="playerTime">00:00</span>
+          <span id="playerTime">09:15</span>
           <div class="control-track"><span id="playerProgress"></span></div>
-          <span>00:00</span>
-          <span>HD</span>
+          <span>09:15</span>
+          <span class="hd-badge">HD</span>
         </div>
       </div>
       <button class="download-button" id="downloadButton" type="button">↓ &nbsp; DOWNLOAD</button>
