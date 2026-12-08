@@ -123,6 +123,19 @@
       to { box-shadow: 3px 3px 0 var(--ink), 0 0 10px 4px rgba(216,255,54,.95); }
     }
 
+    .content-label {
+      width: min(100% - 48px, 1320px);
+      margin: 34px auto 0;
+      padding: 22px 24px;
+      border: var(--line);
+      background: var(--blue);
+      box-shadow: 7px 7px 0 var(--ink);
+      color: var(--ink);
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 950;
+      letter-spacing: .5px;
+    }
+
     .header-note {
       margin: 0;
       padding: 9px 12px;
@@ -146,6 +159,11 @@
       .brand { gap: 9px; letter-spacing: -1.2px; }
       .brand-mark { width: 32px; height: 32px; font-size: 16px; }
       .header-note { padding: 7px 8px; font-size: .58rem; letter-spacing: 1px; }
+      .content-label {
+        width: calc(100% - 32px);
+        margin-top: 28px;
+        padding: 18px;
+      }
       .shape--yellow { width: 105px; height: 105px; right: 7%; }
       .shape--blue { width: 65px; height: 65px; }
     }
